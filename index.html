@@ -8,15 +8,17 @@
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="img/fav.png">
 <link rel="preload" as="image" href="img/hero-mobile.webp" media="(max-width:900px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/hero.webp" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-1280.webp 1280w, img/hero.webp 1920w" imagesizes="100vw" media="(min-width:901px)" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oficialpmerj.institutosouto.com.br/">
 <meta property="og:title" content="Preparatório CFO PMERJ | Rumo ao Espadim">
 <meta property="og:description" content="Um plano direto e estratégico para conquistar sua vaga de Oficial da PMERJ no CFO 2027.">
 <meta property="og:image" content="https://oficialpmerj.institutosouto.com.br/img/hero.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&family=Caveat:wght@600;700&family=Cinzel:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="fonts/figtree.woff2" crossorigin>
 <style>
+@font-face{font-family:'Figtree';font-style:normal;font-display:swap;font-weight:300 900;src:url(fonts/figtree.woff2) format('woff2')}
+@font-face{font-family:'Caveat';font-style:normal;font-display:swap;font-weight:400 700;src:url(fonts/caveat.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-style:normal;font-display:swap;font-weight:400 900;src:url(fonts/cinzel.woff2) format('woff2')}
 :root{
   --bg:#050505;--bg2:#0b0a08;--paper:#f4f1ea;--paper2:#ffffff;--ink:#141210;--mut:#5d5a54;--pline:rgba(20,18,16,.09);
   --gold:linear-gradient(90deg,#CB9702 0%,#FFE391 28%,#FFBD00 54%,#FFE391 78%,#CB9702 100%);
@@ -53,12 +55,11 @@ section{position:relative;padding:clamp(90px,10vw,130px) 0}
 .light b,.light strong{color:var(--ink)}
 
 /* ===== BOTÃO ===== */
-.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--gbtn);color:#111;font-weight:600;text-transform:uppercase;letter-spacing:.01em;font-size:17px;padding:21px 42px;border-radius:100px;box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -3px 6px rgba(150,95,0,.35),0 0 0 6px #120e03,0 0 0 7.5px #b88a12,0 18px 50px -14px rgba(255,189,0,.65);transition:transform .35s,box-shadow .35s;animation:pulseRing 2.6s ease-in-out infinite}
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--gbtn);color:#111;font-weight:600;text-transform:uppercase;letter-spacing:.01em;font-size:17px;padding:21px 42px;border-radius:100px;box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -3px 6px rgba(150,95,0,.35),0 0 0 6px #120e03,0 0 0 7.5px #b88a12,0 18px 50px -14px rgba(255,189,0,.65);transition:transform .35s,box-shadow .35s}
 .btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.85) 50%,transparent 100%);transform:translateX(-160%) skewX(-18deg);animation:sweep 3s ease-in-out infinite;z-index:-1}
 .btn:hover{transform:translateY(-3px) scale(1.02)}
 .btn svg{width:15px;height:16px;transition:.3s;flex:none}.btn:hover svg{transform:rotate(45deg)}
 @keyframes sweep{0%,55%{transform:translateX(-160%) skewX(-18deg)}100%{transform:translateX(320%) skewX(-18deg)}}
-@keyframes pulseRing{0%,100%{box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -3px 6px rgba(150,95,0,.35),0 0 0 6px #120e03,0 0 0 7.5px #b88a12,0 18px 50px -14px rgba(255,189,0,.6)}50%{box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -3px 6px rgba(150,95,0,.35),0 0 0 6px #120e03,0 0 0 7.5px #FFD23F,0 18px 60px -8px rgba(255,189,0,.85)}}
 .light .btn{box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -3px 6px rgba(150,95,0,.35),0 0 0 6px #fff,0 0 0 7.5px #d9a520,0 18px 44px -16px rgba(200,140,0,.7);animation:none}
 
 .dk{isolation:isolate}
@@ -85,8 +86,9 @@ section{position:relative;padding:clamp(90px,10vw,130px) 0}
 .av span:hover{transform:translateY(-8px) scale(1.18);z-index:3;box-shadow:0 0 0 2px #FFBD00,0 12px 24px -6px rgba(255,189,0,.6)}
 
 .tag{grid-area:tag;display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.12);background:rgba(10,10,10,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:11px 22px;border-radius:100px;font-size:15px;color:#eee;margin-bottom:20px}
-.dot{width:8px;height:8px;border-radius:50%;background:#FFBD00;box-shadow:0 0 0 0 rgba(255,189,0,.7);animation:dotp 1.8s infinite}
-@keyframes dotp{70%{box-shadow:0 0 0 9px rgba(255,189,0,0)}100%{box-shadow:0 0 0 0 rgba(255,189,0,0)}}
+.dot{position:relative;width:8px;height:8px;border-radius:50%;background:#FFBD00}
+.dot:after{content:"";position:absolute;inset:0;border-radius:50%;background:#FFBD00;animation:dotp 1.8s ease-out infinite}
+@keyframes dotp{0%{transform:scale(1);opacity:.7}100%{transform:scale(3);opacity:0}}
 .hero-p{grid-area:p;font-size:clamp(15.5px,1.15vw,19px);line-height:1.45;color:#e2e2e2;margin-bottom:26px;align-self:end}
 .hero .btn{grid-area:btn}
 .hero h1{grid-area:h1}.hero-p{grid-area:p}.alunos{grid-area:al}
@@ -95,15 +97,17 @@ section{position:relative;padding:clamp(90px,10vw,130px) 0}
 .fitas{position:relative;height:200px;overflow:hidden;z-index:3;margin:-30px 0 -30px;pointer-events:none}
 .fita{position:absolute;left:-10%;width:120%;white-space:nowrap;overflow:hidden;padding:18px 0;text-transform:uppercase;font-size:21px;font-weight:500;letter-spacing:-.01em;color:#f2f2f2;background:linear-gradient(180deg,#141414,#070707 55%,#0d0d0d);border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.05);box-shadow:0 20px 40px rgba(0,0,0,.6)}
 .fita.a{top:78px;transform:rotate(-3deg);z-index:2;background:linear-gradient(180deg,rgba(255,255,255,.10) 0%,rgba(255,255,255,.03) 45%,rgba(0,0,0,.25) 100%),rgba(18,18,18,.42);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.4),0 18px 40px rgba(0,0,0,.55);font-weight:400;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-.fita.a:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 35%,rgba(255,227,145,.09) 50%,transparent 65%);background-size:220% 100%;animation:sheen 5s linear infinite}
-.fita.b{top:50px;transform:rotate(-.6deg);filter:blur(3px);opacity:.7}
+.fita.a:after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,227,145,.10),transparent);animation:sheen 6s linear infinite;will-change:transform}
+.fita.b{top:50px;transform:rotate(-.6deg);opacity:.5;color:transparent;text-shadow:0 0 5px rgba(255,255,255,.75)}
+.fita.b .ic{opacity:.5}
 .fita.gold{background:var(--gold);color:#111;border:0}
-.track{display:inline-flex;animation:mar 45s linear infinite}
+.track{display:inline-flex;animation:mar 45s linear infinite;will-change:transform}
+.idle .track,.idle .lrow,.idle .mini,.idle .atrack,.idle .ring,.idle .rays,.idle svg{animation-play-state:paused!important}
 .fita.b .track{animation-direction:reverse;animation-duration:60s}
 .track span{display:inline-flex;align-items:center;gap:22px;padding-right:22px}
 .ic{width:24px;height:auto;flex:none}
 @keyframes mar{to{transform:translateX(-50%)}}
-@keyframes sheen{from{background-position:220% 0}to{background-position:-220% 0}}
+@keyframes sheen{from{transform:translateX(-100%)}to{transform:translateX(440%)}}
 
 /* ===== DIVISÓRIA (aba) ===== */
 .tab{position:absolute;left:50%;top:-86px;transform:translateX(-50%);width:min(700px,88vw);height:88px;z-index:5;pointer-events:none}
@@ -305,7 +309,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:13px}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 .fbrand{display:flex;gap:10px;align-items:center;color:#fff;font-weight:700;font-size:15px}
 .fbrand img{width:26px;height:auto}
-.disc{font-size:12px;opacity:.5;margin-top:18px;max-width:900px}
+.disc{font-size:12px;color:#9a958b;margin-top:18px;max-width:900px}
 
 /* ===== REVEAL ===== */
 .rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -384,12 +388,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:13px}
   <div class="hero-bg">
     <picture>
       <source media="(max-width:900px)" srcset="img/hero-mobile.webp">
-      <img src="img/hero.webp" alt="Instrutor do preparatório para o CFO PMERJ" width="1920" height="1223" fetchpriority="high">
+      <img src="img/hero.webp" srcset="img/hero-1280.webp 1280w, img/hero.webp 1920w" sizes="100vw" alt="Instrutor do preparatório para o CFO PMERJ" width="1920" height="1223" fetchpriority="high">
     </picture>
   </div>
   <div class="hero-in">
     <div class="hl">
-    <img class="hero-logo" src="img/brasao-logo.webp" alt="Brasão PMERJ" width="150" height="180">
+    <img class="hero-logo" loading="lazy" src="img/brasao-logo.webp" alt="Brasão PMERJ" width="150" height="180">
     <h1>Um <b class="deg">plano direto e estratégico para conquistar sua vaga</b> de Oficial da PMERJ no CFO 2027.</h1>
     <div class="alunos">
       <div class="av" id="avs"></div>
@@ -426,7 +430,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:13px}
       <div class="lap">
         <div class="lapbg"><div class="lrow"></div><div class="lrow rev"></div><div class="lrow"></div></div>
         <span class="lapsh"></span>
-        <img src="img/notebook-pedra.webp" alt="Notebook sobre a pedra exibindo vídeo da PMERJ" width="780" height="487" loading="lazy">
+        <img src="img/notebook-pedra.webp" alt="Notebook sobre a pedra exibindo vídeo da PMERJ" width="640" height="400" loading="lazy">
         <div class="scr"><video id="pmVid" data-src="https://siteoficial.institutosouto.com.br/video/hero-hd.mp4" poster="https://siteoficial.institutosouto.com.br/img/hero-poster.webp" muted loop playsinline preload="none" aria-label="Vídeo da PMERJ"></video><span class="vtag"><span class="dot"></span>PMERJ</span></div>
       </div>
       <div class="minimarq"><div class="mini"></div></div>
@@ -618,10 +622,10 @@ var DEP=[
 
 var FACES=[[0,.38,.36],[1,.37,.21],[2,.37,.25],[4,.81,.37],[6,.32,.18]];
 $("#avs").innerHTML=FACES.map(function(f){var S=3.2,Sy=S*786/693,px=Math.max(0,Math.min(100,(f[1]*S-.5)/(S-1)*100)),py=Math.max(0,Math.min(100,(f[2]*Sy-.5)/(Sy-1)*100));return '<span><i style="background-image:url('+APR[f[0]]+');background-position:'+px.toFixed(1)+'% '+py.toFixed(1)+'%"></i></span>'}).join("");
-$$(".lrow").forEach(function(r,k){var a=APR.slice(k%3).concat(APR,APR);r.innerHTML=a.concat(a).map(function(s){return '<img src="'+s+'" alt="" loading="lazy" width="118" height="150">'}).join("")});
-$$(".mini").forEach(function(m){var a=APR.concat(APR);m.innerHTML=a.concat(a).map(function(s){return '<div class="mc"><img src="'+s+'" alt="" loading="lazy" width="120" height="160"></div>'}).join("")});
+$$(".lrow").forEach(function(r,k){var a=APR.slice(k%3).concat(APR.slice(0,k%3));r.innerHTML=a.concat(a).map(function(s){return '<img src="'+s+'" alt="" loading="lazy" width="118" height="150">'}).join("")});
+$$(".mini").forEach(function(m){m.innerHTML=APR.concat(APR).map(function(s){return '<div class="mc"><img src="'+s+'" alt="" loading="lazy" width="120" height="160"></div>'}).join("")});
 var ap=APR.concat(APR);
-$("#aprTrack").innerHTML=ap.concat(ap).map(function(s){return '<div class="ap"><img src="'+s+'" alt="Aluno aprovado na PMERJ" loading="lazy" width="230" height="307"><span>Aprovado</span></div>'}).join("");
+$("#aprTrack").innerHTML=ap.map(function(s){return '<div class="ap"><img src="'+s+'" alt="Aluno aprovado na PMERJ" loading="lazy" width="230" height="307"><span>Aprovado</span></div>'}).join("");
 $("#vgrid").innerHTML=DEP.map(function(d,i){return '<div class="vcard rv'+(i?' d'+i:'')+'" data-v="'+d.v+'" role="button" tabindex="0" aria-label="Assistir depoimento '+(i+1)+'"><img src="'+d.p+'" alt="Depoimento de aluno aprovado" loading="lazy"><span class="play"><svg viewBox="0 0 24 24"><path fill="#111" d="M8 5.5v13l11-6.5z"/></svg></span><span class="vlab"><b>Aluno aprovado</b>Assista ao depoimento</span></div>'}).join("");
 function openDepo(c){if(c.classList.contains("on"))return;$$(".vcard video").forEach(function(v){v.pause()});var v=document.createElement("video");v.src=c.dataset.v;v.controls=true;v.playsInline=true;v.setAttribute("controlslist","nodownload");c.appendChild(v);c.classList.add("on");v.play().catch(function(){})}
 $$(".vcard").forEach(function(c){c.addEventListener("click",function(){openDepo(c)});c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openDepo(c)}})});
@@ -647,7 +651,7 @@ function place(){var cols=innerWidth<=900?2:4;cards.forEach(function(c){var i=+c
 
 /* fitas *//* fitas */
 var ic='<img class="ic" src="img/brasao-mini.webp" alt="" width="60" height="72">';
-function fill(sel,words){var h="";for(var i=0;i<6;i++)words.forEach(function(w){h+='<span>'+w+ic+'</span>'});$$(sel).forEach(function(el){el.innerHTML=h+h})}
+function fill(sel,words){var h="";for(var i=0;i<3;i++)words.forEach(function(w){h+='<span>'+w+ic+'</span>'});$$(sel).forEach(function(el){el.innerHTML=h+h})}
 fill(".t1",["CFO PMERJ 2027","RUMO AO ESPADIM"]);
 fill(".t2",["DISCIPLINA","PLANEJAMENTO","RESULTADO"]);
 
@@ -659,6 +663,10 @@ $$(".wb").forEach(function(h){var i=0;[].slice.call(h.childNodes).forEach(functi
 /* vídeo PMERJ: carrega perto da tela */
 var pv=document.getElementById("pmVid");
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!pv.src)pv.src=pv.dataset.src;pv.play().catch(function(){})}else if(pv.src)pv.pause()})},{rootMargin:"300px 0px"}).observe(pv);
+
+/* pausa animações fora da tela */
+var aio=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle("idle",!e.isIntersecting)})},{rootMargin:"100px 0px"});
+$$(".fitas,.lap,.minimarq,.marq,.order,.selo").forEach(function(el){el.classList.add("idle");aio.observe(el)});
 
 /* reveal */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15,rootMargin:"0px 0px -40px 0px"});
@@ -679,7 +687,7 @@ function onScroll(){tick=false;if(!pins.length)return;var br=board.getBoundingCl
   cards.forEach(function(c,k){if(k<=f+.15)c.classList.add("on")})}
 addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener("resize",build);addEventListener("load",build);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);build();
+(window.requestIdleCallback||function(f){setTimeout(f,300)})(build);
 
 /* faq: um aberto por vez */
 $$("details").forEach(function(d){d.addEventListener("toggle",function(){if(d.open)$$("details").forEach(function(o){if(o!==d)o.open=false})})});
